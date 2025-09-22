@@ -211,7 +211,7 @@ class NoteTagMap(Base):
 - 所有时间为 ISO8601 UTC，示例：`2025-01-01T12:00:00Z`
 - 游标分页：`?cursor=...&limit=50`，返回 `next_cursor`
 - 幂等：写请求建议携带 `Idempotency-Key`
-- 并发控制：更新类请求需携带 `If-Match: <ETag>`，响应提供 `ETag`
+- 并发控制：更新/删除请求需携带 `If-Match: <ETag>`，响应提供 `ETag`
 - 错误响应统一：
 ```json
 { "success": false, "error": { "code": "CONFLICT", "message": "Version mismatch" }, "requestId": "req_..." }
@@ -224,7 +224,7 @@ GET  /api/v1/notes                  # 列表：支持 q、tag、cursor、limit�
 GET  /api/v1/notes/{id}             # 详情
 POST /api/v1/notes                  # 创建（支持 client_temp_id，返回 id/version/etag）
 PATCH /api/v1/notes/{id}            # 部分更新（If-Match 必填）
-DELETE /api/v1/notes/{id}           # 软删（返回 tombstone）
+DELETE /api/v1/notes/{id}           # 软删（If-Match 必填，返回 tombstone）
 GET  /api/v1/tags                   # 标签列表
 POST /api/v1/tags                   # 新建标签
 GET  /api/v1/sync                   # 增量拉取：?cursor=...&limit=...
@@ -271,7 +271,7 @@ GET  /api/v1/external/notes        # 增量获取：?cursor=...&limit=...
 - **同步配置**
   - 同步频率设置（手动、每5分钟、每小时、每天等）
   - 本地文件路径配置
-  - 文件名配置（默认：灵感笔记.md）
+  - 文件命名/模板：支持“单条=单文件”或“按日分文件（YYYY-MM-DD.md）”
 
 #### 4.1.2 数据同步
 - **增量同步**
