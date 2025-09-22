@@ -1,0 +1,29 @@
+{
+  "name": "inspiration-notes-obsidian-plugin",
+  "version": "0.1.0",
+  "description": "Obsidian plugin for syncing Inspiration Notes from the Inspiration Notes backend.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs --watch",
+    "build": "node esbuild.config.mjs --prod",
+    "lint": "eslint src --ext .ts"
+  },
+  "keywords": [
+    "obsidian",
+    "notes",
+    "sync"
+  ],
+  "author": "Inspiration Notes Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "builtin-modules": "^3.3.0",
+    "esbuild": "^0.21.5",
+    "eslint": "^8.57.0",
+    "obsidian": "^1.5.12",
+    "tslib": "^2.6.2",
+    "typescript": "^5.4.5"
+  }
+}

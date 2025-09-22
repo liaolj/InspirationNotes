@@ -1,0 +1,44 @@
+$primary-color: #2563eb;
+$danger-color: #ef4444;
+$text-color: #1f2937;
+$muted-text-color: #6b7280;
+$surface-color: #ffffff;
+$surface-muted-color: #f3f4f6;
+
+page {
+  background-color: $surface-muted-color;
+  color: $text-color;
+  font-size: 14px;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.mt-sm {
+  margin-top: 8rpx;
+}
+
+.mt-md {
+  margin-top: 16rpx;
+}
+
+.mt-lg {
+  margin-top: 32rpx;
+}
+
+.button-primary {
+  background-color: $primary-color;
+  color: #ffffff;
+  border-radius: 8rpx;
+}

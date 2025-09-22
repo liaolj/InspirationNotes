@@ -1,0 +1,10 @@
+{
+  "id": "inspiration-notes-sync",
+  "name": "Inspiration Notes Sync",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.16",
+  "description": "Sync Inspiration Notes from the Inspiration Notes service into your Obsidian vault.",
+  "author": "Inspiration Notes Team",
+  "authorUrl": "https://example.com",
+  "isDesktopOnly": true
+}
